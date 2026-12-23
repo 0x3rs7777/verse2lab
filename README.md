@@ -2,7 +2,7 @@
 
 Independent systems R&D lab working on **shared-memory-constrained neural physics solvers** and **deterministic cross-backend verification harnesses** for real-time interactive engines (**Unreal Engine 5.9**, **CUDA Warp**, **Apple Metal**, and **C++17 SIMD**).
 
-- **Website**: https://verse2lab.github.io
+- **Website**: https://0x3rs7777.github.io/verse2lab/
 - **Contact**: shenweitaihuzhiguang@gmail.com
 
 ---
