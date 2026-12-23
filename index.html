@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Verse2Lab — Constrained Neural Physics &amp; Verification</title>
+  <style>
+    :root {
+      --bg: #0c0e12;
+      --card: #141820;
+      --line: #252c39;
+      --text: #e8edf5;
+      --muted: #98a4b8;
+      --accent: #5ec2b7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.62;
+    }
+    main { max-width: 880px; margin: 0 auto; padding: 56px 24px 80px; }
+    .eyebrow { color: var(--accent); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 10px; }
+    h1 { font-size: 34px; line-height: 1.2; margin: 0 0 14px; font-weight: 650; }
+    h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+    p { margin: 0 0 14px; color: #d5dceb; }
+    .muted { color: var(--muted); font-size: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 20px 0; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+    .metric { font-size: 24px; font-weight: 650; color: #ffffff; margin-bottom: 4px; }
+    .label { font-size: 13px; color: var(--muted); }
+    ul { margin: 8px 0 16px; padding-left: 20px; color: #d5dceb; }
+    li { margin-bottom: 8px; }
+    figure { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+    figure img { width: 100%; display: block; }
+    figcaption { padding: 10px 12px; font-size: 12.5px; color: var(--muted); }
+    .figs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+    .fig-wide { margin-top: 14px; }
+    @media (max-width: 680px) { .figs { grid-template-columns: 1fr; } }
+    footer { margin-top: 52px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code { background: #1c222d; padding: 2px 6px; border-radius: 4px; font-size: 13px; color: #d7e4f8; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow">Independent Systems R&amp;D Lab</div>
+    <h1>Verse2Lab</h1>
+    <p>Verse2Lab researches compact neural physics solvers and deterministic cross-backend verification harnesses for real-time interactive engines (Unreal Engine 5.9, CUDA Warp, Apple Metal, and C++17 SIMD).</p>
+    <p class="muted">Contact: <a href="mailto:shenweitaihuzhiguang@gmail.com">shenweitaihuzhiguang@gmail.com</a> &nbsp;&middot;&nbsp; GitHub: <a href="https://github.com/verse2lab">github.com/verse2lab</a></p>
+
+    <h2>Verified Engineering Baseline (Dec 2026)</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="metric">26.4 KiB</div>
+        <div class="label">Packed FP16 V-cycle solver layout (27,028 B / ~13.4K params, built on Apache-2.0 <code>zhojyu/nedo</code>)</div>
+      </div>
+      <div class="card">
+        <div class="metric">1.625 &micro;s p50</div>
+        <div class="label">C++17 NEON safety net (5,284/5,284 checks, 0 heap allocs / 20k frames, Clang <code>-Werror</code>)</div>
+      </div>
+      <div class="card">
+        <div class="metric">32,223 LOC</div>
+        <div class="label">Active Unreal Engine 5.9 (CL 61469031) C++17 codebase across 103 source &amp; header files</div>
+      </div>
+    </div>
+
+    <h2>Current Research Focus</h2>
+    <ul>
+      <li><strong>Constrained shared-memory execution</strong>: Weight-stationary tiling of compact multigrid physics networks inside 32 KB per-threadgroup/groupshared limits (Apple Metal / D3D12 HLSL) and configurable SMEM on NVIDIA GPUs.</li>
+      <li><strong>Topology-changing deformation &amp; invariants</strong>: Moving from pre-cracked seam tearing to dynamic crack propagation while keeping zero false trips in continuum strain guards.</li>
+      <li><strong>Deterministic cross-boundary verification</strong>: 16 held-out replay scenes (isolated from 30 training scenes), 2,048 malformed-packet fuzz checks, 23 mutation traps, and classical GPU XPBD/Chaos baseline comparisons.</li>
+    </ul>
+
+    <h2>Prototype Evidence</h2>
+    <div class="figs">
+      <figure>
+        <img src="./assets/demo2_inflated_parachute_tear.png" alt="Pre-cracked seam tearing coupled to 6-DOF body" />
+        <figcaption>Pre-cracked seam tearing (0 to 182 cm opening) coupled to an 85 kg 6-DOF body (43.0&deg; peak tilt).</figcaption>
+      </figure>
+      <figure>
+        <img src="./assets/demo4_80frag_ricochet_tear_and_dent.png" alt="Multi-impact particle tearing and elastoplastic dent test" />
+        <figcaption>80-particle multi-impact cloth tearing (637 torn triangles) and 3-frame transient elastoplastic deformation test.</figcaption>
+      </figure>
+    </div>
+    <figure class="fig-wide">
+      <img src="./assets/shot4_sniper_tear_and_sig_tiers.png" alt="Real-time Unreal Engine 5.9 cloth tearing prototype" />
+      <figcaption>Real-time Unreal Engine 5.9 (CL 61469031) playable cloth tearing running inside our 32K LOC C++17 environment.</figcaption>
+    </figure>
+
+    <h2>Security, Attribution &amp; Governance</h2>
+    <p class="muted">Our solver formulation builds on the Apache-2.0 <code>zhojyu/nedo</code> core; original additions include the packed 27,028 B FP16 V-cycle layout, pre-cracked seam-tear coupling, C++17 NEON guardrail library, and UE 5.9 CLI verification suite. All partner evaluations run in isolated, access-controlled CI environments. No partner benchmarks, traces, or outputs are published without prior written approval.</p>
+
+    <footer>
+      &copy; 2026 Verse2Lab &middot; Independent Systems R&amp;D Lab &middot; <a href="mailto:shenweitaihuzhiguang@gmail.com">shenweitaihuzhiguang@gmail.com</a>
+    </footer>
+  </main>
+</body>
+</html>
