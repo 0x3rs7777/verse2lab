@@ -3,100 +3,1291 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Verse2Lab — Constrained Neural Physics &amp; Verification</title>
+  <title>Verse2Lab · AI-Native 3D Instant Game Factory | Zhuoheng Jiang</title>
+  <meta name="description" content="Verse2Lab (二号宇宙) is an AI-native 3D instant game factory built by Zhuoheng Jiang: dual-hub Multi-Agent pipeline, 4-hour level cycles, 3+1 red-team QA gate, 7+ global distribution platforms, and flagship IP MicroVoid." />
+  <meta property="og:title" content="Verse2Lab — AI-Native 3D Instant Game Factory" />
+  <meta property="og:description" content="Multi-Agent Pipeline · Anti-AI-Plastic 3D Quality Gate · 7+ Global Platforms · MicroVoid IP · Open-Source Physics Verification." />
+  <meta property="og:image" content="./assets/github_banner.png" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
   <style>
     :root {
-      --bg: #0c0e12;
-      --card: #141820;
-      --line: #252c39;
-      --text: #e8edf5;
-      --muted: #98a4b8;
-      --accent: #5ec2b7;
+      --bg: #070a0f;
+      --bg-elev: #0c121c;
+      --card: #101723;
+      --card-hover: #141e2e;
+      --line: rgba(148, 163, 184, 0.16);
+      --line-accent: rgba(62, 224, 207, 0.34);
+      --text: #eef3f9;
+      --text-soft: #b8c6d9;
+      --muted: #8496ae;
+      --teal: #3ee0cf;
+      --teal-soft: rgba(62, 224, 207, 0.1);
+      --amber: #f5a623;
+      --amber-soft: rgba(245, 166, 35, 0.12);
+      --blue: #60a5fa;
+      --radius: 14px;
+      --radius-sm: 9px;
+      --mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Inter, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Helvetica, Arial, sans-serif;
     }
+
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; max-width: 100%; overflow-x: hidden; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
-      background: var(--bg);
+      max-width: 100%;
+      font-family: var(--sans);
+      background:
+        radial-gradient(900px 520px at 84% -6%, rgba(62, 224, 207, 0.08), transparent 65%),
+        radial-gradient(640px 420px at 10% 14%, rgba(245, 166, 35, 0.05), transparent 65%),
+        var(--bg);
       color: var(--text);
       line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
-    main { max-width: 880px; margin: 0 auto; padding: 56px 24px 80px; }
-    .eyebrow { color: var(--accent); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 10px; }
-    h1 { font-size: 34px; line-height: 1.2; margin: 0 0 14px; font-weight: 650; }
-    h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
-    p { margin: 0 0 14px; color: #d5dceb; }
-    .muted { color: var(--muted); font-size: 14px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 20px 0; }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
-    .metric { font-size: 24px; font-weight: 650; color: #ffffff; margin-bottom: 4px; }
-    .label { font-size: 13px; color: var(--muted); }
-    ul { margin: 8px 0 16px; padding-left: 20px; color: #d5dceb; }
-    li { margin-bottom: 8px; }
-    figure { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
-    figure img { width: 100%; display: block; }
-    figcaption { padding: 10px 12px; font-size: 12.5px; color: var(--muted); }
-    .figs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
-    .fig-wide { margin-top: 14px; }
-    @media (max-width: 680px) { .figs { grid-template-columns: 1fr; } }
-    footer { margin-top: 52px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
-    a { color: var(--accent); text-decoration: none; }
+
+    a { color: var(--teal); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    code { background: #1c222d; padding: 2px 6px; border-radius: 4px; font-size: 13px; color: #d7e4f8; }
+    code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      background: rgba(148, 163, 184, 0.12);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      padding: 1px 6px;
+      border-radius: 5px;
+      color: #d9f9f5;
+    }
+
+    /* Sticky Glass Nav */
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(7, 10, 15, 0.82);
+      border-bottom: 1px solid var(--line);
+    }
+    nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 13px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 12px rgba(62, 224, 207, 0.8);
+    }
+    .brand span { color: var(--muted); font-weight: 500; font-size: 13px; }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+      font-size: 13.5px;
+    }
+    .nav-links a { color: var(--text-soft); font-weight: 500; }
+    .nav-links a:hover { color: var(--teal); text-decoration: none; }
+    .nav-cta {
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      border: 1px solid var(--line-accent);
+      color: var(--teal) !important;
+      font-weight: 600 !important;
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 24px 92px;
+    }
+
+    /* Hero Banner Card */
+    .hero-banner {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--line-accent);
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.52);
+      background: #06090e;
+      margin-bottom: 28px;
+    }
+    .hero-banner img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .hero-body {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 28px;
+      align-items: start;
+      margin-bottom: 34px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 12px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 18px;
+      height: 1px;
+      background: var(--teal);
+    }
+    h1 {
+      font-size: clamp(30px, 4.2vw, 44px);
+      line-height: 1.12;
+      letter-spacing: -0.028em;
+      margin: 0 0 14px;
+      font-weight: 720;
+    }
+    .hero-lead {
+      font-size: 16.5px;
+      color: var(--text-soft);
+      margin: 0 0 10px;
+      max-width: 650px;
+    }
+    .hero-cn {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0 0 22px;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 11px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--text);
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+      cursor: pointer;
+    }
+    .btn:hover {
+      text-decoration: none;
+      transform: translateY(-1px);
+      border-color: var(--line-accent);
+      background: var(--card-hover);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #2dd4bf 0%, #14b8a6 100%);
+      border-color: rgba(94, 234, 212, 0.6);
+      color: #041312;
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #5eead4 0%, #2dd4bf 100%);
+      color: #041312;
+    }
+
+    /* Founder Quick Card */
+    .founder-card {
+      background: linear-gradient(180deg, rgba(20, 30, 46, 0.85), rgba(13, 19, 30, 0.92));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .founder-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+    .founder-name { font-size: 18px; font-weight: 700; color: #fff; }
+    .founder-tag {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--amber);
+      border: 1px solid rgba(245, 166, 35, 0.35);
+      background: var(--amber-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.08em;
+    }
+    .founder-role { font-size: 13.5px; color: var(--text-soft); margin: 0 0 12px; }
+    .founder-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+    }
+    .pill-link {
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(148, 163, 184, 0.08);
+      border: 1px solid var(--line);
+      color: var(--text-soft);
+    }
+    .pill-link:hover {
+      border-color: var(--line-accent);
+      color: var(--teal);
+      text-decoration: none;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 0 0 56px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--teal), transparent);
+      opacity: 0.65;
+    }
+    .kpi.amber::before { background: linear-gradient(90deg, var(--amber), transparent); }
+    .kpi-val {
+      font-size: 28px;
+      font-weight: 740;
+      letter-spacing: -0.02em;
+      color: #fff;
+      line-height: 1.15;
+      margin-bottom: 4px;
+    }
+    .kpi-lbl { font-size: 13px; color: var(--muted); }
+
+    /* Sections */
+    section { margin-top: 64px; scroll-margin-top: 78px; }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 12px;
+      margin-bottom: 24px;
+    }
+    .sec-kicker {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 5px;
+    }
+    h2 {
+      font-size: clamp(22px, 2.8vw, 28px);
+      margin: 0;
+      letter-spacing: -0.02em;
+      font-weight: 690;
+    }
+    .sec-sub { font-size: 13.5px; color: var(--muted); text-align: right; max-width: 420px; }
+
+    /* Pipeline Grid */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+    .card:hover { border-color: rgba(62, 224, 207, 0.28); background: var(--card-hover); }
+    .card-num {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: var(--teal);
+      margin-bottom: 8px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      font-weight: 660;
+      color: #fff;
+    }
+    .card p { margin: 0; font-size: 14px; color: var(--text-soft); }
+
+    /* Pipeline Flow Strip */
+    .flow-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .flow-step {
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      position: relative;
+    }
+    .flow-step .step-tag {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--amber);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .flow-step .step-title { font-size: 14.5px; font-weight: 650; margin: 4px 0; color: #fff; }
+    .flow-step .step-desc { font-size: 12.5px; color: var(--muted); }
+
+    /* Game Cards */
+    .game-card {
+      background: linear-gradient(160deg, rgba(18, 28, 43, 0.96), rgba(11, 16, 25, 0.98));
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .game-cover {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-bottom: 1px solid var(--line);
+      background: #0a1019;
+    }
+    .game-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 16px;
+    }
+    .game-card.live { border-color: rgba(62, 224, 207, 0.28); }
+    .game-card.amber-accent { border-color: rgba(245, 166, 35, 0.3); }
+    .game-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      border: 1px solid var(--line);
+      color: var(--text-soft);
+      background: rgba(148, 163, 184, 0.08);
+    }
+    .tag.live-tag {
+      border-color: rgba(62, 224, 207, 0.42);
+      background: var(--teal-soft);
+      color: #5eead4;
+    }
+    .tag.live-tag::before {
+      content: "";
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 8px var(--teal);
+    }
+    .tag.amber-tag {
+      border-color: rgba(245, 166, 35, 0.4);
+      background: var(--amber-soft);
+      color: #fbbf24;
+    }
+    .game-title { margin: 0 0 3px; font-size: 22px; font-weight: 700; color: #fff; letter-spacing: -0.02em; }
+    .game-cn { font-size: 14px; color: var(--muted); margin: 0 0 12px; }
+    .game-desc { font-size: 14px; color: var(--text-soft); margin: 0 0 14px; }
+    .platforms { display: flex; flex-wrap: wrap; gap: 6px; }
+    .plat {
+      font-size: 12px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line);
+      color: #d6e2f0;
+    }
+    .plat.review {
+      color: #fbbf24;
+      border-color: rgba(245, 166, 35, 0.28);
+      background: rgba(245, 166, 35, 0.06);
+    }
+    .game-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+    .link-note {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* Slate Table */
+    .hero-body > *, .kpi-grid > *, .flow-strip > *, .grid-2 > *, .grid-3 > *, .cred-grid > *, .figs > *, .roadmap > *, .contact-box > * {
+      min-width: 0;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin-top: 18px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: var(--card);
+    }
+    .slate-table {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    .slate-table th, .slate-table td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    .slate-table th {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: var(--bg-elev);
+    }
+    .slate-table tr:last-child td { border-bottom: none; }
+
+    /* Evidence Figures */
+    .figs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+    figure {
+      margin: 0;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    figure img { width: 100%; display: block; }
+    figcaption { padding: 11px 14px; font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); }
+    .fig-wide { margin-top: 16px; }
+
+    /* Credential Tabs & Cards */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--text-soft);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { border-color: var(--line-accent); color: #fff; }
+    .tab-btn.active {
+      background: var(--teal-soft);
+      border-color: var(--line-accent);
+      color: var(--teal);
+    }
+    .cred-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 13px; }
+    .cred-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 15px 17px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .cred-card.hidden { display: none; }
+    .cred-issuer {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal);
+    }
+    .cred-name { font-size: 15px; font-weight: 660; color: #fff; margin: 2px 0 4px; }
+    .cred-detail { font-size: 12.8px; color: var(--muted); }
+    .cred-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.14);
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .score-pill {
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: rgba(62, 224, 207, 0.1);
+      color: #5eead4;
+      font-weight: 600;
+    }
+    .score-pill.amber {
+      background: var(--amber-soft);
+      color: #fbbf24;
+    }
+
+    /* Roadmap */
+    .roadmap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .phase {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .phase-time {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: var(--amber);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    /* Contact Box */
+    .contact-box {
+      background: linear-gradient(135deg, rgba(16, 26, 40, 0.96), rgba(9, 15, 24, 0.98));
+      border: 1px solid var(--line-accent);
+      border-radius: 18px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .email-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      background: rgba(6, 9, 14, 0.72);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 11px 14px;
+      margin-top: 10px;
+    }
+    .email-bar code { background: none; border: none; padding: 0; font-size: 13.5px; color: #fff; }
+    .copy-btn {
+      margin-left: auto;
+      padding: 5px 11px;
+      border-radius: 7px;
+      border: 1px solid var(--line-accent);
+      background: var(--teal-soft);
+      color: var(--teal);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: rgba(62, 224, 207, 0.2); }
+
+    footer {
+      margin-top: 64px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12.8px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 900px) {
+      .hero-body, .contact-box { grid-template-columns: 1fr; }
+      .kpi-grid, .flow-strip { grid-template-columns: repeat(2, 1fr); }
+      .grid-3, .roadmap { grid-template-columns: 1fr; }
+      .grid-2, .figs, .cred-grid { grid-template-columns: 1fr; }
+      .sec-head { flex-direction: column; align-items: flex-start; }
+      .sec-sub { text-align: left; }
+    }
+    @media (max-width: 560px) {
+      nav { flex-direction: column; align-items: flex-start; padding: 12px 16px; gap: 10px; }
+      .nav-links { gap: 10px 14px; font-size: 12.5px; }
+      .kpi-grid, .flow-strip { grid-template-columns: 1fr; }
+      main { padding: 16px 16px 64px; }
+      .contact-box { padding: 22px 18px; }
+      .email-bar code { font-size: 12px; word-break: break-all; }
+    }
   </style>
 </head>
 <body>
-  <main>
-    <div class="eyebrow">Independent Systems R&amp;D Lab</div>
-    <h1>Verse2Lab</h1>
-    <p>Verse2Lab researches compact neural physics solvers and deterministic cross-backend verification harnesses for real-time interactive engines (Unreal Engine 5.9, CUDA Warp, Apple Metal, and C++17 SIMD).</p>
-    <p class="muted">Contact: <a href="mailto:shenweitaihuzhiguang@gmail.com">shenweitaihuzhiguang@gmail.com</a> &nbsp;&middot;&nbsp; GitHub: <a href="https://github.com/0x3rs7777/verse2lab">github.com/0x3rs7777/verse2lab</a></p>
+  <div class="nav-wrap">
+    <nav>
+      <a class="brand" href="#top"><span class="brand-dot"></span>Verse2Lab <span>二号宇宙</span></a>
+      <div class="nav-links">
+        <a href="#pipeline">Pipeline</a>
+        <a href="#games">Live Games</a>
+        <a href="#physics">Open-Source &amp; Physics</a>
+        <a href="#credentials">Credentials</a>
+        <a href="#roadmap">Roadmap</a>
+        <a class="nav-cta" href="#contact">Partner / Contact</a>
+      </div>
+    </nav>
+  </div>
 
-    <h2>Verified Engineering Baseline (Dec 2026)</h2>
-    <div class="grid">
-      <div class="card">
-        <div class="metric">26.4 KiB</div>
-        <div class="label">Packed FP16 V-cycle solver layout (27,028 B / ~13.4K params, built on Apache-2.0 <code>zhojyu/nedo</code>)</div>
+  <main id="top">
+    <!-- Hero Visual Banner -->
+    <div class="hero-banner">
+      <img src="./assets/github_banner.png" alt="Verse2Lab — AI-Native 3D Instant Game Factory banner" />
+    </div>
+
+    <!-- Hero Copy + Founder Card -->
+    <div class="hero-body">
+      <div>
+        <div class="eyebrow">AI-Native 3D Instant Game Factory · Solo Founder Studio</div>
+        <h1>Building original 3D web games at industrial speed — without “AI plastic”</h1>
+        <p class="hero-lead">
+          <strong>Verse2Lab</strong> operates a proprietary dual-hub Multi-Agent game production pipeline delivering original 3D/2.5D instant web games on <strong>4-hour level cycles</strong>, verified by an independent <strong>3+1 QA red-team gate</strong>, and shipped across <strong>7+ global &amp; domestic platforms</strong> — feeding our flagship IP universe, <em>MicroVoid</em>.
+        </p>
+        <p class="hero-cn">
+          二号宇宙（Verse2Lab）旗下「轻游戏工坊」：以工程标准化 × 创作自由化 × 验收严格化重塑 3D 轻游戏研发与多平台发行，反哺长期旗舰 IP《微缩暗域（MicroVoid）》。
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#games">Explore Live 3D Games</a>
+          <a class="btn" href="#pipeline">How the Factory Works</a>
+          <a class="btn" href="#credentials">Verified Credentials</a>
+        </div>
       </div>
-      <div class="card">
-        <div class="metric">1.625 &micro;s p50</div>
-        <div class="label">C++17 NEON safety net (5,284/5,284 checks, 0 heap allocs / 20k frames, Clang <code>-Werror</code>)</div>
+
+      <aside class="founder-card">
+        <div class="founder-top">
+          <span class="founder-name">Zhuoheng Jiang</span>
+          <span class="founder-tag">SOLO FOUNDER</span>
+        </div>
+        <p class="founder-role">
+          Founder &amp; Architect at Verse2Lab (蒋卓衡). Cross-disciplinary builder across Multi-Agent game factories, C++17 real-time physics verification, GPU compute (AMD ROCm), and AI governance.
+        </p>
+        <div class="founder-links">
+          <a class="pill-link" href="https://github.com/0x3rs7777" target="_blank" rel="noopener">GitHub</a>
+          <a class="pill-link" href="https://www.linkedin.com/in/zhuoheng-jiang/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="pill-link" href="https://orcid.org/0009-0000-0869-2628" target="_blank" rel="noopener">ORCID</a>
+          <a class="pill-link" href="https://www.credly.com/users/jiang-zhuoheng" target="_blank" rel="noopener">Credly</a>
+          <a class="pill-link" href="https://opengame.io/@kk3rs" target="_blank" rel="noopener">OpenGame</a>
+          <a class="pill-link" href="https://v.douyin.com/TBAkWiHseEM/" target="_blank" rel="noopener">Douyin</a>
+          <a class="pill-link" href="https://doi.org/10.5281/zenodo.25627046" target="_blank" rel="noopener">Zenodo DOI</a>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Verified KPI Strip -->
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-val">4h Cycle</div>
+        <div class="kpi-lbl">Multi-Agent production cycle for original 3D/2.5D web games</div>
       </div>
-      <div class="card">
-        <div class="metric">32,223 LOC</div>
-        <div class="label">Active Unreal Engine 5.9 (CL 61469031) C++17 codebase across 103 source &amp; header files</div>
+      <div class="kpi amber">
+        <div class="kpi-val">2 Live Titles</div>
+        <div class="kpi-lbl">0→1 validated 3D games live across 5 &amp; 4 platforms</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val">3+1 Gate</div>
+        <div class="kpi-lbl">5 automated test bots + independent playtest &amp; release red-team</div>
+      </div>
+      <div class="kpi amber">
+        <div class="kpi-val">7+ Channels</div>
+        <div class="kpi-lbl">One-core CLI distribution with Ajv Schema &amp; SHA-256 locks</div>
       </div>
     </div>
 
-    <h2>Current Research Focus</h2>
-    <ul>
-      <li><strong>Constrained shared-memory execution</strong>: Weight-stationary tiling of compact multigrid physics networks inside 32 KB per-threadgroup/groupshared limits (Apple Metal / D3D12 HLSL) and configurable SMEM on NVIDIA GPUs.</li>
-      <li><strong>Topology-changing deformation &amp; invariants</strong>: Moving from pre-cracked seam tearing to dynamic crack propagation while keeping zero false trips in continuum strain guards.</li>
-      <li><strong>Deterministic cross-boundary verification</strong>: 16 held-out replay scenes (isolated from 30 training scenes), 2,048 malformed-packet fuzz checks, 23 mutation traps, and classical GPU XPBD/Chaos baseline comparisons.</li>
-    </ul>
+    <!-- Section 1: Multi-Agent Pipeline -->
+    <section id="pipeline">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">01 // Light Game Workshop</div>
+          <h2>Dual-Hub Multi-Agent Industrial Pipeline</h2>
+        </div>
+        <div class="sec-sub">Engineering standardized · Creative free · Acceptance strict</div>
+      </div>
 
-    <h2>Prototype Evidence</h2>
-    <div class="figs">
-      <figure>
-        <img src="./assets/demo2_inflated_parachute_tear.png" alt="Pre-cracked seam tearing coupled to 6-DOF body" />
-        <figcaption>Pre-cracked seam tearing (0 to 182 cm opening) coupled to an 85 kg 6-DOF body (43.0&deg; peak tilt).</figcaption>
-      </figure>
-      <figure>
-        <img src="./assets/demo4_80frag_ricochet_tear_and_dent.png" alt="Multi-impact particle tearing and elastoplastic dent test" />
-        <figcaption>80-particle multi-impact cloth tearing (637 torn triangles) and 3-frame transient elastoplastic deformation test.</figcaption>
-      </figure>
-    </div>
-    <figure class="fig-wide">
-      <img src="./assets/shot4_sniper_tear_and_sig_tiers.png" alt="Real-time Unreal Engine 5.9 cloth tearing prototype" />
-      <figcaption>Real-time Unreal Engine 5.9 (CL 61469031) playable cloth tearing running inside our 32K LOC C++17 environment.</figcaption>
-    </figure>
+      <div class="flow-strip">
+        <div class="flow-step">
+          <div class="step-tag">Stage 01</div>
+          <div class="step-title">Concept &amp; Benchmark</div>
+          <div class="step-desc">Planning hub co-creates core hooks, market comps, and 2.5D/3D scope specs.</div>
+        </div>
+        <div class="flow-step">
+          <div class="step-tag">Stage 02</div>
+          <div class="step-title">3-Seat × 4-Phase Build</div>
+          <div class="step-desc">Lead arbiter + rotating agent seats on a shared rendering queue for dual-project parallelism.</div>
+        </div>
+        <div class="flow-step">
+          <div class="step-tag">Stage 03</div>
+          <div class="step-title">Anti-Plastic Overhaul</div>
+          <div class="step-desc">Fresh art &amp; audio agents replace 100% of temporary prototype assets before release.</div>
+        </div>
+        <div class="flow-step">
+          <div class="step-tag">Stage 04</div>
+          <div class="step-title">3+1 Gate &amp; CLI Ship</div>
+          <div class="step-desc">5 test bots, 3 non-author playtesters, 1 release red-team, then automated multi-platform push.</div>
+        </div>
+      </div>
 
-    <h2>Security, Attribution &amp; Governance</h2>
-    <p class="muted">Our solver formulation builds on the Apache-2.0 <code>zhojyu/nedo</code> core; original additions include the packed 27,028 B FP16 V-cycle layout, pre-cracked seam-tear coupling, C++17 NEON guardrail library, and UE 5.9 CLI verification suite. All partner evaluations run in isolated, access-controlled CI environments. No partner benchmarks, traces, or outputs are published without prior written approval.</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-num">MOAT // 01</div>
+          <h3>Anti-“AI Plastic” Mandate</h3>
+          <p>We ban cheap asset flips. Every title ships with original 2.5D/3D craft; after the first playable milestone, brand-new art and audio passes fully replace v1 placeholder assets.</p>
+        </div>
+        <div class="card">
+          <div class="card-num">MOAT // 02</div>
+          <h3>5 Test Bots &amp; 3+1 Red-Team</h3>
+          <p>Built-in offline CSP compliance, bilingual font subsetting, touch debounce, and accessibility fallbacks. Every release must pass 3 independent non-author playtests plus a 4th release red-team audit.</p>
+        </div>
+        <div class="card">
+          <div class="card-num">MOAT // 03</div>
+          <h3>One-Core Multi-Platform CLI</h3>
+          <p>Ajv Schema validation, SHA-256 fingerprint locks, and duplicate-push protection power official CLI distribution across Bilibili Toy, OpenGame, TapTap Play Global, TapTap CN, itch.io, Xiaoheihe Workshop, and Xiaohongshu Mini-Tool.</p>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:16px;">
+        <div class="card">
+          <div class="card-num">MOAT // 04 · UNFAIR DISTRIBUTION</div>
+          <h3>Low-Cost FPS Streamer &amp; Clip Network</h3>
+          <p>Prior creator-media work built direct relationships with gaming streamers spanning mid-to-large tiers (thousands to hundreds of thousands of followers), <strong>heavily concentrated in FPS players</strong> — cutting cold-start UA cost dramatically for both instant-game hits and <em>MicroVoid</em>.</p>
+          <p style="margin-top:10px;font-family:var(--mono);font-size:11.5px;">Founder Douyin Channel: <a href="https://v.douyin.com/TBAkWiHseEM/" target="_blank" rel="noopener">v.douyin.com/TBAkWiHseEM ↗</a> (active gameplay clips)</p>
+        </div>
+        <div class="card">
+          <div class="card-num">STRATEGY // CAPITAL BRIDGE</div>
+          <h3>Instant Cashflow → Flagship FPS IP</h3>
+          <p>Today, our AI 3D instant-game matrix ships fast to generate cashflow and validate player hooks. Post-funding, capital amplifies our FPS streamer UA network and powers <em>MicroVoid</em> (《微缩暗域》) — pairing UE 5.9 real-time neural cloth R&amp;D (planned, building on Apache-2.0 <code>zhojyu/nedo</code> + <code>phys-guardrail</code>) for reactive, tearable high-craft FPS cosmetics.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Live Games & Slate -->
+    <section id="games">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">02 // Product Matrix (Dec 2026)</div>
+          <h2>Live 3D Instant Games &amp; Active Slate</h2>
+        </div>
+        <div class="sec-sub">Publicly shipped 0→1 validation titles feeding our flagship IP, MicroVoid</div>
+      </div>
+
+      <div class="grid-2">
+        <!-- C01 Cup Catastrophe -->
+        <article class="game-card live" data-game="cup-catastrophe">
+          <a href="https://opengame.io/g/akwvsjnbri" target="_blank" rel="noopener">
+            <img class="game-cover" src="./assets/cup_catastrophe_cover.jpg" alt="Cup Catastrophe — 3D instant web game cover art" loading="lazy" />
+          </a>
+          <div class="game-body">
+            <div>
+              <div class="game-meta">
+                <span class="tag live-tag">Live · 5 Platforms</span>
+                <span class="tag">Code: C01</span>
+                <span class="tag">3D Action</span>
+              </div>
+              <h3 class="game-title">Cup Catastrophe</h3>
+              <div class="game-cn">《谁喝了我的掩体》 · 3D 物理破坏躲猫猫动作</div>
+              <p class="game-desc">
+                Dodge a cat's paws and kick cups across a dessert shop. Play free in your browser with no download and no account needed — built with crisp tactile 3D physics feedback.
+              </p>
+              <div class="platforms">
+                <span class="plat">Bilibili Toy</span>
+                <span class="plat">OpenGame</span>
+                <span class="plat">TapTap Play Global</span>
+                <span class="plat">itch.io</span>
+                <span class="plat">Xiaoheihe Workshop</span>
+                <span class="plat review">Xiaohongshu (In Review)</span>
+              </div>
+            </div>
+            <div class="game-actions">
+              <a class="btn btn-primary" href="https://opengame.io/g/akwvsjnbri" target="_blank" rel="noopener">Play on OpenGame ↗</a>
+              <a class="btn" href="https://0x3rs.itch.io/cup-catastrophe" target="_blank" rel="noopener">itch.io ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- A05 The Last Pot -->
+        <article class="game-card amber-accent" data-game="last-pot">
+          <a href="https://opengame.io/g/3jtsjiajk6" target="_blank" rel="noopener">
+            <img class="game-cover" src="./assets/the_last_pot_cover.jpg" alt="The Last Pot: Lion Dance Night — 3D instant web game cover art" loading="lazy" />
+          </a>
+          <div class="game-body">
+            <div>
+              <div class="game-meta">
+                <span class="tag live-tag">Live · 4 Platforms</span>
+                <span class="tag amber-tag">Code: A05</span>
+                <span class="tag">3D Rhythm Cooking</span>
+              </div>
+              <h3 class="game-title">The Last Pot: Lion Dance Night</h3>
+              <div class="game-cn">《收摊前最后一锅 · 醒狮夜》 · 国潮雨夜 3D 烹饪与精准投喂</div>
+              <p class="game-desc">
+                A late-night noodle stall where you top, cook and scoop bowls for a lion, a cat and the last bus. Warm lantern lighting and festive lion-dance audio crafted in our full overhaul pass.
+              </p>
+              <div class="platforms">
+                <span class="plat">Bilibili Toy</span>
+                <span class="plat">OpenGame</span>
+                <span class="plat">TapTap Play Global</span>
+                <span class="plat">itch.io</span>
+                <span class="plat review">Xiaoheihe (In Review)</span>
+              </div>
+            </div>
+            <div class="game-actions">
+              <a class="btn btn-primary" href="https://opengame.io/g/3jtsjiajk6" target="_blank" rel="noopener">Play on OpenGame ↗</a>
+              <a class="btn" href="https://0x3rs.itch.io/the-last-pot-lion-dance-night" target="_blank" rel="noopener">itch.io ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="btn-row" style="margin-top:14px;">
+        <a class="btn btn-primary" href="https://opengame.io/@kk3rs" target="_blank" rel="noopener">OpenGame Creator Hub ↗</a>
+        <span style="font-size:12.5px;color:var(--muted);align-self:center;">Play both live titles free in browser — no download or account needed.</span>
+      </div>
+
+      <!-- Upcoming Slate Table -->
+      <div class="table-wrap">
+      <table class="slate-table" aria-label="In-development game slate and flagship IP">
+        <thead>
+          <tr>
+            <th style="width: 140px;">Status</th>
+            <th style="width: 225px;">Code / Title</th>
+            <th>Core Mechanic &amp; Strategic Role</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tag amber-tag">In Dev</span></td>
+            <td><strong>D01 · Golden Hotpot</strong><br><span style="color:var(--muted);font-size:12px;">《黄金涮锅》</span></td>
+            <td>3D split-pot fire control &amp; broth rise/absorption physics loop designed for short repeatable sessions.</td>
+          </tr>
+          <tr>
+            <td><span class="tag amber-tag">In Dev</span></td>
+            <td><strong>D02 · Don't Wake the Boss!</strong><br><span style="color:var(--muted);font-size:12px;">《别吵醒主子！》</span></td>
+            <td>3D balance-stacking physics game set on a sleeping orange cat's belly — high short-video shareability.</td>
+          </tr>
+          <tr>
+            <td><span class="tag">Queued</span></td>
+            <td><strong>D03 · Snowy Christmas Village</strong><br><span style="color:var(--muted);font-size:12px;">暂名《雪夜铲出圣诞村》</span></td>
+            <td>Nordic snow-town 3D snow-shoveling and warm lantern lighting progression loop.</td>
+          </tr>
+          <tr>
+            <td><span class="tag">Queued</span></td>
+            <td><strong>D04 · Abyssal Claw</strong><br><span style="color:var(--muted);font-size:12px;">暂名《深渊探爪》</span></td>
+            <td>Deep-sea miniature industrial claw extraction with risk-reward push-your-luck mechanics.</td>
+          </tr>
+          <tr>
+            <td><span class="tag live-tag">Flagship IP</span></td>
+            <td><strong>MicroVoid</strong><br><span style="color:var(--muted);font-size:12px;">《微缩暗域》</span></td>
+            <td>Long-term original mid/hardcore <strong>FPS / miniature-world</strong> flagship IP (R&amp;D roadmap). Planned real-time neural cloth hit-deformation &amp; tearing cosmetics building on Apache-2.0 <code>zhojyu/nedo</code> + C++17 <code>phys-guardrail</code>, paired with instant-game cashflow and our FPS streamer audience network.</td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <!-- Section 3: Open-Source & Physics Systems -->
+    <section id="physics">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">03 // Engineering Depth &amp; Open-Source</div>
+          <h2>Real-Time Physics Guardrails &amp; UE 5.9 Verification</h2>
+        </div>
+        <div class="sec-sub">Public technical overview only · Apache-2.0 open-source core</div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-num">OPEN-SOURCE // APACHE-2.0</div>
+          <h3><code>phys-guardrail</code> v0.1.0</h3>
+          <p>Header-only C++17 numerical guardrails (ARM NEON / AVX2 / scalar), topology-aware edge strain validation, FNV-1a state hashing, and 24-byte frame header checks. ASan/UBSan differential &amp; fuzz tests: <strong>2,313/2,313</strong> checks passed, <strong>2,048</strong> malformed packets rejected, <strong>0</strong> steady-state heap allocations. OpenSSF Best Practices Passing.</p>
+          <p style="margin-top:10px;font-family:var(--mono);font-size:11.5px;">DOI: <a href="https://doi.org/10.5281/zenodo.25627046" target="_blank" rel="noopener">10.5281/zenodo.25627046</a></p>
+        </div>
+        <div class="card">
+          <div class="card-num">COMPACT SOLVER // FP16</div>
+          <h3>26.4 KiB V-Cycle Layout</h3>
+          <p>Packed <strong>27,028 B</strong> FP16 multigrid physics layout (~13.4K params) designed for tight 32 KB threadgroup / groupshared memory budgets, building on upstream Apache-2.0 <code>zhojyu/nedo</code>.</p>
+        </div>
+        <div class="card">
+          <div class="card-num">ENGINE // UE 5.9</div>
+          <h3>Deterministic Verification Harness</h3>
+          <p><strong>32,223 LOC</strong> across 103 C++17 source &amp; header files in Unreal Engine 5.9 (CL 61469031), powering real-time cloth deformation/tearing prototypes, offscreen CLI capture, and 16 held-out replay scenes.</p>
+        </div>
+      </div>
+
+      <div class="figs">
+        <figure>
+          <img src="./assets/demo2_inflated_parachute_tear.png" alt="Pre-cracked seam tearing coupled to 6-DOF body" />
+          <figcaption>Pre-cracked seam tearing (0 → 182 cm opening) coupled to an 85 kg 6-DOF body (43.0° peak tilt).</figcaption>
+        </figure>
+        <figure>
+          <img src="./assets/demo4_80frag_ricochet_tear_and_dent.png" alt="Multi-impact particle tearing and elastoplastic dent test" />
+          <figcaption>80-particle multi-impact cloth tearing (637 torn triangles) and 3-frame transient elastoplastic deformation test.</figcaption>
+        </figure>
+      </div>
+      <figure class="fig-wide">
+        <img src="./assets/shot4_sniper_tear_and_sig_tiers.png" alt="Real-time Unreal Engine 5.9 cloth tearing prototype" />
+        <figcaption>Real-time Unreal Engine 5.9 (CL 61469031) playable cloth tearing running inside our C++17 verification environment.</figcaption>
+      </figure>
+    </section>
+
+    <!-- Section 4: Verified Credentials -->
+    <section id="credentials">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">04 // Verified Credentials (Zhuoheng Jiang)</div>
+          <h2>Independent Audits, AI Governance &amp; Engineering</h2>
+        </div>
+        <div class="sec-sub">Every credential below is verified via archived official PDF or issuer URL. Non-degree micro-credentials explicitly labeled.</div>
+      </div>
+
+      <div class="tab-bar" role="tablist" aria-label="Filter credentials">
+        <button class="tab-btn active" data-filter="all" type="button">All Verified (27 Total)</button>
+        <button class="tab-btn" data-filter="gov" type="button">AI Governance &amp; Cross-Domain</button>
+        <button class="tab-btn" data-filter="ml" type="button">AI / ML &amp; Software Eng</button>
+        <button class="tab-btn" data-filter="gpu" type="button">GPU, Agents &amp; Prior</button>
+      </div>
+
+      <div class="cred-grid" id="credGrid">
+        <!-- Dec 2026 Core 8 -->
+        <div class="cred-card" data-cat="gov">
+          <div>
+            <div class="cred-issuer">University of Oxford – Saïd Business School × UNESCO</div>
+            <div class="cred-name">AI, Justice, and the Rule of Law</div>
+            <div class="cred-detail">With Oxford Faculty of Law &amp; Blavatnik School of Government · CPD Certified · No expiry</div>
+          </div>
+          <div class="cred-foot">
+            <span class="score-pill">100% (24/24 Final)</span>
+            <a href="https://certify.sbs.ox.ac.uk/d7676b60-6206-4692-b27b-acb0159f5736#acc.TFvGEyD0" target="_blank" rel="noopener">Verify ↗</a>
+          </div>
+        </div>
+
+        <div class="cred-card" data-cat="ml">
+          <div>
+            <div class="cred-issuer">AI Campus × MCML (LMU Munich)</div>
+            <div class="cred-name">Introduction to Machine Learning (Micro-Degree)</div>
+            <div class="cred-detail">~120h professional micro-credential (not a university degree / no ECTS) · P1 97.88% · P2 96.32% · P3 91.67%</div>
+          </div>
+          <div class="cred-foot">
+            <span class="score-pill">95.39% Overall</span>
+            <a href="https://moodle.ki-campus.org/mod/customcert/verify_certificate.php" target="_blank" rel="noopener">Verify (GDAovcsHz6) ↗</a>
+          </div>
+        </div>
+
+        <div class="cred-card" data-cat="ml">
+          <div>
+            <div class="cred-issuer">HarvardX / CS50</div>
+            <div class="cred-name">CS50AI — Artificial Intelligence with Python</div>
+            <div class="cred-detail">12/12 projects passed: search, logic, probability, optimization, ML, neural nets &amp; NLP</div>
+          </div>
+          <div class="cred-foot">
+            <span class="score-pill">12/12 Projects</span>
+            <a href="https://cs50.harvard.edu/certificates/47d93173-f375-46f2-a065-cb953fb9201f" target="_blank" rel="noopener">Verify ↗</a>
+          </div>
+        </div>
+
+        <div class="cred-card" data-cat="ml">
+          <div>
+            <div class="cred-issuer">Harvard University / CS50</div>
+            <div class="cred-name">CS50P — Programming with Python</div>
+            <div class="cred-detail">10/10 weeks incl. Final Project <em>FocusLedger</em> (zero-dependency CLI; pytest 17/17)</div>
+          </div>
+          <div class="cred-foot">
+            <span class="score-pill">10/10 Weeks</span>
+            <a href="https://cs50.harvard.edu/certificates/d79e6d9d-369d-486d-9cd2-58cb26fbb1ff" target="_blank" rel="noopener">Verify ↗</a>
+          </div>
+        </div>
+
+        <div class="cred-card" data-cat="ml">
+          <div>
+            <div class="cred-issuer">Microsoft × freeCodeCamp</div>
+            <div class="cred-name">Foundational C# Developer Certification</div>
+            <div class="cred-detail">34 Microsoft Learn modules, 34 badges, 6 trophies · Official certification exam</div>
+          </div>
+          <div class="cred-foot">
+            <span class="score-pill">76/80 (95%)</span>
+            <a href="https://www.freecodecamp.org/certification/fcc-ad203bd5-7093-44d7-b9ac-72e77174bcc9/foundational-c-sharp-with-microsoft" target="_blank" rel="noopener">Verify ↗</a>
+          </div>
+        </div>
+
+        <div class="cred-card" data-cat="gov">
+          <div>
+            <div class="cred-issuer">IIAS — Int'l Initiative for Augmented Security</div>
+            <div class="cred-name">AI Governance and Risk Management (Intermediate)</div>
+            <div class="cred-detail">12 CE hours · 13/13 lessons · 6 graded labs (100/98/100/100/100/100)</div>
+          </div>
+          <div class="cred-foot">
+            <span class="score-pill">7/7 Quizzes 100%</span>
+            <a href="https://portal.iiasec.org/certificate/IIAS-AIGRM-5H7X-WVX7/" target="_blank" rel="noopener">Verify ↗</a>
+          </div>
+        </div>
+
+        <div class="cred-card" data-cat="gov">
+          <div>
+            <div class="cred-issuer">United Nations — UNITAR / UNOSAT</div>
+            <div class="cred-name">Geospatial Info Tech (GIT) in Fragile Contexts</div>
+            <div class="cred-detail">Remote sensing, satellite imagery &amp; GIS analysis · 7 formal assessments first-attempt full score</div>
+          </div>
+          <div class="cred-foot">
+            <span class="score-pill">38/38 (100%)</span>
+            <span>PDF Archived (No public ID)</span>
+          </div>
+        </div>
+
+        <div class="cred-card" data-cat="gov">
+          <div>
+            <div class="cred-issuer">AFP Digital Courses / Google News Initiative</div>
+            <div class="cred-name">Tackling Disinformation During Elections — Part 2</div>
+            <div class="cred-detail">35/35 items completed · 3/3 quizzes correct · Digital verification &amp; fact-checking</div>
+          </div>
+          <div class="cred-foot">
+            <span class="score-pill">35/35 Complete</span>
+            <a href="https://digitalcourses.afp.com/certificates/pl4ag1g5le" target="_blank" rel="noopener">Verify ↗</a>
+          </div>
+        </div>
+
+        <!-- Dec 28 Daytime: IBM SkillsBuild x3 + Kaggle x3 -->
+        <div class="cred-card" data-cat="ml">
+          <div>
+            <div class="cred-issuer">IBM SkillsBuild (Credly)</div>
+            <div class="cred-name">Make Agentic AI Work for You</div>
+            <div class="cred-detail">3/3 modules: AI Agents, RAG, and Multiagent Systems (IBM Granite &amp; watsonx)</div>
+          </div>
+          <div class="cred-foot">
+            <span class="score-pill">100% Complete</span>
+            <a href="https://www.credly.com/badges/960d7410-4c8b-4bf3-a571-b5ebb8ad7af6/public_url" target="_blank" rel="noopener">Credly ↗</a>
+          </div>
+        </div>
+
+        <div class="cred-card" data-cat="gov">
+          <div>
+            <div class="cred-issuer">IBM SkillsBuild (Credly)</div>
+            <div class="cred-name">AI Literacy</div>
+            <div class="cred-detail">Responsible AI, data literacy, prompt engineering &amp; bias mitigation · 2 required quizzes full score</div>
+          </div>
+          <div class="cred-foot">
+            <span class="score-pill">10/10 &amp; 15/15</span>
+            <a href="https://www.credly.com/badges/7886f085-ee38-4a4b-871d-81deb3ff8587/public_url" target="_blank" rel="noopener">Credly ↗</a>
+          </div>
+        </div>
+
+        <div class="cred-card" data-cat="ml">
+          <div>
+            <div class="cred-issuer">IBM SkillsBuild (Credly)</div>
+            <div class="cred-name">Getting Started with Generative AI</div>
+            <div class="cred-detail">Generative AI foundations, LLM mechanics, and ethical deployment</div>
+          </div>
+          <div class="cred-foot">
+            <span class="score-pill">Verified Badge</span>
+            <a href="https://www.credly.com/badges/dc6dd86e-c9d5-4bd5-8671-743bbfb53be8/public_url" target="_blank" rel="noopener">Credly ↗</a>
+          </div>
+        </div>
+
+        <div class="cred-card" data-cat="ml">
+          <div>
+            <div class="cred-issuer">Kaggle Learn</div>
+            <div class="cred-name">Intro to Machine Learning · Pandas · Intro to AI Ethics</div>
+            <div class="cred-detail">3/3 verified certificates (13/13 ML, 12/12 Pandas, 9/9 AI Ethics coding &amp; practical exercises)</div>
+          </div>
+          <div class="cred-foot">
+            <span class="score-pill">3/3 · 100%</span>
+            <a href="https://www.kaggle.com/learn/certification/zhuohengjiang/intro-to-machine-learning" target="_blank" rel="noopener">Verify ML ↗</a>
+          </div>
+        </div>
+
+        <!-- Prior Verified Credentials -->
+        <div class="cred-card" data-cat="gpu">
+          <div>
+            <div class="cred-issuer">AMD AI Academy (Credly)</div>
+            <div class="cred-name">ROCm Certified Associate</div>
+            <div class="cred-detail">5/5 courses + GPU JupyterLab labs (rocBLAS, MIOpen, HIP, Kernel Tuning) · Valid 2026-12 – 2028-12</div>
+          </div>
+          <div class="cred-foot">
+            <span class="score-pill amber">30/30 (100%)</span>
+            <a href="https://www.credly.com/earner/earned/badge/bef3903c-94b9-45f7-b076-1e72140d05ff" target="_blank" rel="noopener">Credly ↗</a>
+          </div>
+        </div>
+
+        <div class="cred-card" data-cat="gpu">
+          <div>
+            <div class="cred-issuer">Databricks</div>
+            <div class="cred-name">Generative AI &amp; AI Agent Fundamentals (×2)</div>
+            <div class="cred-detail">2 official Accredible accreditations on enterprise LLM &amp; agent architectures</div>
+          </div>
+          <div class="cred-foot">
+            <span class="score-pill amber">100/100 ×2</span>
+            <a href="https://credentials.databricks.com/11a8b4e8-0168-445a-ab49-393b688a0aa6" target="_blank" rel="noopener">Verify ↗</a>
+          </div>
+        </div>
+
+        <div class="cred-card" data-cat="gpu">
+          <div>
+            <div class="cred-issuer">DeepLearning.AI (×4 Verified)</div>
+            <div class="cred-name">Agentic AI · Loop Engineering · Web Apps for Agents · Prompting</div>
+            <div class="cred-detail">Includes M5 multi-agent lab (40/40) and Ora AI coding lab (74/100)</div>
+          </div>
+          <div class="cred-foot">
+            <span class="score-pill amber">4 Certificates</span>
+            <a href="https://www.deeplearning.ai/certificates/c6474ef1-bea5-4e13-88a2-a2866f85ca5c" target="_blank" rel="noopener">Verify ↗</a>
+          </div>
+        </div>
+
+        <div class="cred-card" data-cat="gpu">
+          <div>
+            <div class="cred-issuer">Claude Academy (×3) &amp; Hugging Face (×2) &amp; Elements of AI</div>
+            <div class="cred-name">MCP, Claude Code &amp; University of Helsinki (2 ECTS)</div>
+            <div class="cred-detail">Claude Code 101 / in Action / Intro to MCP (100%); HF MCP Unit 1 (90%) &amp; Agents (80%); Elements of AI</div>
+          </div>
+          <div class="cred-foot">
+            <span class="score-pill amber">6 Prior Badges</span>
+            <a href="https://academy.claude.com/badges/1a4fbcfe-4d01-4309-b3a0-7c15d08842ce" target="_blank" rel="noopener">Verify ↗</a>
+          </div>
+        </div>
+      </div>
+      <p style="font-size:12.5px;color:var(--muted);margin-top:12px;">
+        * Attribution note: Historical archive originals prior to Dec 27, 2026 may carry legacy name ordering (<code>Jiang Zhuoheng</code>) or former username; all Dec 27–28, 2026 certificates are issued to <strong>Zhuoheng Jiang</strong>. All 27 verified credentials are archived with full provenance.
+      </p>
+    </section>
+
+    <!-- Section 5: Roadmap -->
+    <section id="roadmap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">05 // Execution Roadmap</div>
+          <h2>From 0→1 Pipeline to Flagship IP Scale</h2>
+        </div>
+        <div class="sec-sub">Three-stage disciplined compounding</div>
+      </div>
+      <div class="roadmap">
+        <div class="phase">
+          <div class="phase-time">0 – 3 Months</div>
+          <h3>Industrialize &amp; Close Cashflow Loop</h3>
+          <p>Scale Light Game Workshop cadence to 1–2 original 3D web titles/day, run Q1 global data-driven horse races, and close first monetization loops across overseas (OpenGame, itch.io, CrazyGames) and CN (TapTap H5, Xiaohongshu) channels.</p>
+        </div>
+        <div class="phase">
+          <div class="phase-time">3 – 12 Months</div>
+          <h3>Scale Winners Cross-Platform</h3>
+          <p>Upgrade Top 3–5 winning prototypes into cross-platform releases (WeChat/Douyin mini-games, Mobile App, lightweight Steam, Roblox) backed by short-video gameplay acquisition and a reusable 3D asset &amp; QA library.</p>
+        </div>
+        <div class="phase">
+          <div class="phase-time">1 – 3 Years</div>
+          <h3>MicroVoid IP &amp; AI QA Infrastructure</h3>
+          <p>Advance full production and global launch of our flagship IP universe <em>MicroVoid</em> (《微缩暗域》) while selectively opening our battle-tested AI automated QA and multi-platform compliance CLI toolchain.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Contact / Partner -->
+    <section id="contact">
+      <div class="contact-box">
+        <div>
+          <div class="sec-kicker" style="margin-bottom:8px;">06 // Investment, Grants &amp; Partnerships</div>
+          <h2 style="margin-bottom:10px;">Collaborate with Verse2Lab</h2>
+          <p style="color:var(--text-soft);font-size:14.5px;margin:0 0 12px;">
+            Currently welcoming early-stage angels, AI accelerators, compute/API grant programs, publishing partners, and potential TA / producer collaborators. Priority areas: multi-model compute expansion, cross-platform compliance &amp; cold-start distribution, and <em>MicroVoid</em> pre-production.
+          </p>
+          <p style="color:var(--muted);font-size:12.5px;margin:0;">
+            Public vs. private boundary: Game source code, private model weights, and internal test datasets are not published here. All partner evaluations run inside isolated, access-controlled environments.
+          </p>
+        </div>
+        <div>
+          <div style="font-family:var(--mono);font-size:11px;letter-spacing:0.12em;color:var(--teal);text-transform:uppercase;">Direct Founder Contact</div>
+          <div class="email-bar">
+            <code id="emailText">shenweitaihuzhiguang@gmail.com</code>
+            <button class="copy-btn" id="copyBtn" type="button">Copy Email</button>
+          </div>
+          <div class="btn-row" style="margin-top:14px;">
+            <a class="btn btn-primary" href="mailto:shenweitaihuzhiguang@gmail.com?subject=Verse2Lab%20Partnership%20%2F%20Investment%20Inquiry">Send Email</a>
+            <a class="btn" href="https://www.linkedin.com/in/zhuoheng-jiang/" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn" href="https://github.com/0x3rs7777/verse2lab" target="_blank" rel="noopener">GitHub Repo</a>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <footer>
-      &copy; 2026 Verse2Lab &middot; Independent Systems R&amp;D Lab &middot; <a href="mailto:shenweitaihuzhiguang@gmail.com">shenweitaihuzhiguang@gmail.com</a>
+      <div>&copy; 2026 <strong>Verse2Lab</strong> (二号宇宙) · Founded by <strong>Zhuoheng Jiang</strong></div>
+      <div>Upstream solver attribution: Apache-2.0 <code>zhojyu/nedo</code> · Zero-build static site on GitHub Pages</div>
     </footer>
   </main>
+
+  <script>
+    // Credential filter tabs
+    (function () {
+      const buttons = document.querySelectorAll('.tab-btn');
+      const cards = document.querySelectorAll('#credGrid .cred-card');
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          buttons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const filter = btn.dataset.filter;
+          cards.forEach((card) => {
+            if (filter === 'all' || card.dataset.cat === filter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // Copy email button
+      const copyBtn = document.getElementById('copyBtn');
+      const emailText = document.getElementById('emailText').textContent.trim();
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(emailText);
+          copyBtn.textContent = 'Copied ✓';
+          setTimeout(() => (copyBtn.textContent = 'Copy Email'), 1800);
+        } catch (e) {
+          copyBtn.textContent = 'Select & Copy';
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
